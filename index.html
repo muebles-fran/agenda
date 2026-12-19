@@ -68,9 +68,10 @@
 <dialog id="fdlg">
   <form id="f" class="sheet">
     <div class="sh"><h2 id="ftit">Apuntar</h2><button type="button" class="ib" id="fclose" aria-label="Cerrar">✕</button></div>
-    <label>Tipo<div class="chips" id="tipos" role="radiogroup"></div></label>
-    <label>Quién<div class="chips" id="pers" role="radiogroup"></div>
-      <input id="persona" placeholder="u otro nombre…" autocomplete="off"></label>
+    <!-- Estos dos grupos no van en <label>: al pulsar un botón, el navegador pulsaría también el primero. -->
+    <div class="campo">Tipo<div class="chips" id="tipos" role="radiogroup" aria-label="Tipo"></div></div>
+    <div class="campo">Quién<div class="chips" id="pers" role="radiogroup" aria-label="Quién"></div>
+      <input id="persona" placeholder="u otro nombre…" aria-label="Otro nombre" autocomplete="off"></div>
     <div class="three">
       <label>Día<input type="date" id="fecha" required></label>
       <label>Desde<input type="time" id="desde" step="900"></label>
