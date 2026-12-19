@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda Muebles Fran</title>
+<meta name="claude:search" content="Calendario mensual compartido para apuntar entregas, tomas de medidas, reparaciones y visitas a tienda de un pequeño equipo. Cada persona tiene un color y todas las citas se ven escritas en el mes, con vista de lista y formulario para apuntar. Similar a una agenda o planificador de trabajo instalable en el móvil.">
+<meta name="theme-color" content="#16191c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla de acceso -->
+<section id="login" hidden>
+  <form id="lf">
+    <img src="icons/icon-192.png" alt="" width="72" height="72">
+    <h1>Agenda Muebles Fran</h1>
+    <label>Email<input id="lemail" type="email" autocomplete="username" required></label>
+    <label>Contraseña<input id="lpass" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lerr"></p>
+    <button class="ok" type="submit">Entrar</button>
+  </form>
+</section>
+
+<!-- App -->
+<section id="app" hidden>
+  <header>
+    <div class="top">
+      <button class="ib" id="prev" aria-label="Mes anterior">‹</button>
+      <h1 id="mes">Mes</h1>
+      <button class="ib" id="next" aria-label="Mes siguiente">›</button>
+      <button class="ib" id="hoy">Hoy</button>
+      <span class="sp"></span>
+      <div class="seg2" role="group" aria-label="Vista">
+        <button id="v-mes" aria-pressed="true">Mes</button>
+        <button id="v-lista" aria-pressed="false">Lista</button>
+      </div>
+      <button class="ib" id="salir" title="Cerrar sesión">Salir</button>
+    </div>
+    <div class="leg" id="leg"></div>
+  </header>
+  <div class="demo" id="demo" hidden>Demo: lo que apuntes solo se guarda en este navegador. Prueba a añadir, editar y borrar citas.</div>
+  <main>
+    <div class="dow" id="dow"></div>
+    <div class="grid" id="grid"></div>
+    <div class="lista" id="lista" hidden></div>
+  </main>
+  <button class="fab" id="add" aria-label="Apuntar">+ Apuntar</button>
+</section>
+
+<!-- Detalle de un día (móvil) -->
+<dialog id="ddlg">
+  <div class="sheet">
+    <div class="sh"><h2 id="dtit">Día</h2><button class="ib" id="dclose" aria-label="Cerrar">✕</button></div>
+    <div id="dlist"></div>
+    <button class="ok wide" id="dadd">+ Apuntar este día</button>
+  </div>
+</dialog>
+
+<!-- Formulario de cita -->
+<dialog id="fdlg">
+  <form id="f" class="sheet">
+    <div class="sh"><h2 id="ftit">Apuntar</h2><button type="button" class="ib" id="fclose" aria-label="Cerrar">✕</button></div>
+    <label>Tipo<div class="chips" id="tipos" role="radiogroup"></div></label>
+    <label>Quién<div class="chips" id="pers" role="radiogroup"></div>
+      <input id="persona" placeholder="u otro nombre…" autocomplete="off"></label>
+    <div class="three">
+      <label>Día<input type="date" id="fecha" required></label>
+      <label>Desde<input type="time" id="desde" step="900"></label>
+      <label>Hasta<input type="time" id="hasta" step="900"></label>
+    </div>
+    <label>Cliente / pedido<input id="detalle" autocomplete="off" placeholder="Ej.: Ana Ruiz · pedido 2457"></label>
+    <label>Notas<textarea id="notas" placeholder="Dirección, teléfono, lo que haga falta"></textarea></label>
+    <p class="err" id="ferr"></p>
+    <div class="acts">
+      <button type="submit" class="ok">Guardar</button>
+      <button type="button" class="del" id="del">Borrar</button>
+    </div>
+    <p class="meta" id="fmeta"></p>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

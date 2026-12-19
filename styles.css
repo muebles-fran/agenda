@@ -1,0 +1,97 @@
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#22272b);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4f5961,#9aa5ad);--line:light-dark(#b9c2c9,#343b41);--red:#e8251a;--top:#16191c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ib{min-width:44px;height:44px;border-radius:10px;border:1px solid #3a4248;background:transparent;color:#fff;font-weight:600;padding:0 12px;font-size:17px}
+.ok{height:48px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:700;padding:0 22px}
+.wide{width:100%;margin-top:12px}
+.err{color:var(--red);font-size:14px;margin:0;min-height:1em}
+
+/* acceso */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--top)}
+#lf{background:var(--card);border-radius:16px;padding:28px 22px;width:100%;max-width:380px;display:grid;gap:14px}
+#lf img{border-radius:16px}
+#lf h1{font-size:28px}
+
+/* cabecera */
+header{background:var(--top);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top h1{font-size:clamp(22px,4.5vw,34px);color:#fff;min-width:7.5em;text-align:center}
+.sp{flex:1}
+.seg2{display:flex;border:1px solid #3a4248;border-radius:10px;overflow:hidden}
+.seg2 button{height:42px;border:0;background:transparent;color:#c3cbd1;padding:0 14px;font-weight:600}
+.seg2 button[aria-pressed=true]{background:#fff;color:#16191c}
+.leg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.leg button{height:34px;border-radius:17px;border:1px solid #3a4248;background:transparent;color:#fff;font-size:13px;padding:0 12px;display:flex;align-items:center;gap:6px}
+.leg button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.leg button[aria-pressed=false]{opacity:.4}
+.demo{background:var(--red);color:#fff;font-size:14px;padding:8px 14px}
+
+/* mes */
+main{padding:8px 6px 100px;max-width:1500px;margin:0 auto}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow div{font-size:13px;font-weight:600;color:var(--mute);text-align:center;padding:4px 0}
+.cell{background:var(--card);border-radius:8px;min-height:120px;padding:4px;display:flex;flex-direction:column;gap:3px;cursor:pointer;border:2px solid transparent;text-align:start}
+.cell.fuera{opacity:.45}
+.cell.hoy{border-color:var(--red)}
+.cell.finde{background:light-dark(#eef1f3,#1d2124)}
+.num{font:700 15px "Inter Tight",sans-serif;padding:0 2px}
+.cell.hoy .num{color:var(--red)}
+.pill{display:block;border-radius:5px;padding:3px 5px 3px 6px;font-size:13px;line-height:1.25;background:color-mix(in srgb,var(--c) 14%,var(--card));border-inline-start:4px solid var(--c);overflow-wrap:anywhere;width:100%;border-block:0;border-inline-end:0;text-align:start;color:var(--ink)}
+.pill b{font-weight:700}
+.pill .d{color:var(--mute);display:block}
+.pill.ent{background:var(--c);color:#fff}
+.pill.ent .d{color:#ffffffd0}
+.pill .s{display:none}
+
+/* lista */
+.lista{display:grid;gap:14px;max-width:760px;margin:0 auto}
+.lista h3{font:600 15px Inter,sans-serif;color:var(--mute);margin:6px 2px 6px}
+.lista .pill,#dlist .pill{font-size:16px;padding:10px 12px;border-radius:10px;margin-bottom:6px}
+
+/* hojas / diálogos */
+dialog{border:0;padding:0;border-radius:16px;width:min(560px,100%);background:var(--card);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#000a}
+.sheet{padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh h2{font-size:24px}
+.sh .ib{color:var(--ink);border-color:var(--line)}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{font-size:16px;font-weight:400;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);width:100%}
+textarea{min-height:70px}
+.three{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:42px;border-radius:21px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:flex;gap:8px}
+.acts .ok{flex:1}
+.del{height:48px;border-radius:10px;border:1px solid var(--red);color:var(--red);background:transparent;padding:0 18px;font-weight:600}
+.meta{font-size:13px;color:var(--mute);margin:0}
+.empty{color:var(--mute);padding:10px 2px}
+
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));height:58px;border-radius:29px;border:0;background:var(--red);color:#fff;font:700 17px "Inter Tight",sans-serif;padding:0 24px;box-shadow:0 6px 18px #0006;z-index:6}
+
+/* móvil: el mes sigue a la vista, cada cita en formato corto */
+@media(max-width:700px){
+  main{padding-inline:3px}
+  .dow,.grid{gap:2px}
+  .cell{min-height:84px;padding:2px;border-radius:5px}
+  .num{font-size:13px}
+  .grid .pill{font-size:11px;padding:2px 2px 2px 3px;border-inline-start-width:3px;border-radius:3px;line-height:1.2}
+  .grid .pill .l,.grid .pill .d{display:none}
+  .grid .pill .s{display:block}
+  .top h1{order:-1;flex-basis:100%;text-align:start;font-size:26px;margin-bottom:4px}
+  header{position:static;padding-bottom:8px}
+  .top .ib{height:40px;min-width:40px}
+  .seg2 button{height:38px}
+  .leg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .leg button{flex:none}
+  .three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .three label:first-child{grid-column:1/-1}
+}
+@media(max-width:700px) and (orientation:landscape){.grid .pill{font-size:12px}}

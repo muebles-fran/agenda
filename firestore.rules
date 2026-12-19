@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo los emails de esta lista pueden ver y apuntar citas.
+    // Cambia estos emails por los de tu equipo.
+    function delEquipo() {
+      return request.auth != null && request.auth.token.email in [
+        'diego@ejemplo.com',
+        'vanesa@ejemplo.com',
+        'joseantonio@ejemplo.com'
+      ];
+    }
+    match /citas/{id} {
+      allow read, write: if delEquipo();
+    }
+  }
+}
