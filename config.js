@@ -2,12 +2,12 @@
 // 1) Pega aquí los datos que te da Firebase (Configuración del proyecto > Tus apps > Web).
 //    Mientras esté vacío, la app funciona en "modo demostración" (datos solo en ese navegador).
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCuTbXcKsaodxU617Q9rqbJGI1F3AmM_E4",
+  authDomain: "agenda-mueblesfran.firebaseapp.com",
+  projectId: "agenda-mueblesfran",
+  storageBucket: "agenda-mueblesfran.firebasestorage.app",
+  messagingSenderId: "488398021850",
+  appId: "1:488398021850:web:66cb71ba3e4fa1729e31e3"
 };
 
 // 2) Personas que aparecen en la agenda. El color sirve para distinguirlas de un vistazo.

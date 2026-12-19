@@ -187,6 +187,14 @@ function modoDemo() {
 }
 
 /* ---------- Firebase ---------- */
+// Sin cobertura, Firebase guarda el cambio en el móvil y lo envía más tarde, pero no "termina" hasta entonces.
+// Por eso no se espera más de unos segundos. Si después el servidor lo rechaza, se avisa.
+function sinBloquear(promesa, ms = navigator.onLine ? 4000 : 0) {
+  let seguido = false;
+  promesa.catch(() => { if (seguido) alert("Un cambio que hiciste en la agenda no se ha podido guardar. Vuelve a intentarlo."); });
+  return Promise.race([promesa, new Promise(ok => setTimeout(() => { seguido = true; ok(); }, ms))]);
+}
+
 async function modoFirebase() {
   const [{ initializeApp }, A, F] = await Promise.all([
     import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")
@@ -212,8 +220,8 @@ async function modoFirebase() {
         const q = F.query(col, F.where("fecha", ">=", a), F.where("fecha", "<=", b));
         return F.onSnapshot(q, s => f(s.docs.map(d => ({ ...d.data(), id: d.id }))), () => {});
       },
-      guardar: c => { const { id, ...resto } = c; return F.setDoc(F.doc(col, id), resto); },
-      borrar: id => F.deleteDoc(F.doc(col, id)),
+      guardar: c => { const { id, ...resto } = c; return sinBloquear(F.setDoc(F.doc(col, id), resto)); },
+      borrar: id => sinBloquear(F.deleteDoc(F.doc(col, id))),
       salir: () => A.signOut(auth)
     };
     irA(mes);
