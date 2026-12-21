@@ -47,6 +47,13 @@ main{padding:8px 6px 100px;max-width:1500px;margin:0 auto}
 .pill.ent{background:var(--c);color:#fff}
 .pill.ent .d{color:#ffffffd0}
 .pill .s{display:none}
+/* fiestas: rayado gris en lugar del color de la persona */
+.pill.fiesta{--g:light-dark(#9aa3aa,#5c656c);border-inline-start-color:var(--g);color:var(--ink);font-style:italic;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--g) 38%,var(--card)) 0 5px,color-mix(in srgb,var(--g) 12%,var(--card)) 5px 10px)}
+.pill .nw{white-space:nowrap}
+.chips button.fi{border-style:dashed}
+.chips button.fi[aria-checked=true]{border-style:solid}
+#f.es-fiesta .three{grid-template-columns:minmax(0,1fr)}
 
 /* lista */
 .lista{display:grid;gap:14px;max-width:760px;margin:0 auto}

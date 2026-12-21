@@ -17,3 +17,7 @@ Cómo ponerla en marcha y cómo usarla: ver [LEERME.md](LEERME.md).
 | `firestore.rules` | Quién puede leer y escribir citas (lista de emails) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Lo necesario para instalarla como app |
 | `firebase.json` | Para subir las reglas con la herramienta de Firebase (opcional) |
+
+## Fiestas (para quien programe recuentos o el paso a Excel)
+
+Las fiestas se guardan en la misma colección `citas`, con los mismos campos, y `tipo` = `"Fiesta mañana"`, `"Fiesta tarde"` o `"Fiesta día completo"` (sin horas ni cliente). **No son trabajo:** cualquier recuento o exportación (por ejemplo, entregas a Excel) debe filtrar por `tipo === "Entrega"` o descartarlas con `esFiesta()` de `config.js`.

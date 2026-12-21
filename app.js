@@ -1,4 +1,4 @@
-import { firebaseConfig, PERSONAS, TIPOS } from "./config.js";
+import { firebaseConfig, PERSONAS, TIPOS, FIESTAS, esFiesta } from "./config.js";
 
 const FB = "https://www.gstatic.com/firebasejs/13.4.0/";
 const $ = id => document.getElementById(id);
@@ -9,7 +9,8 @@ const parse = s => { const [a, b, c] = s.split("-").map(Number); return new Date
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
 const PALETA = ["#00695c", "#ad1457", "#4e342e", "#283593", "#558b2f", "#ef6c00", "#5e35b1"];
-const ABR = { "Entrega": "Ent", "Medidas": "Med", "Reparación": "Rep", "Visita tienda": "Tda", "Otro": "Otr" };
+const ABR = { "Entrega": "Ent", "Medidas": "Med", "Reparación": "Rep", "Visita tienda": "Tda", "Otro": "Otr", ...Object.fromEntries(FIESTAS.map(f => [f.tipo, f.corto])) };
+const TODOS = [...TIPOS, ...FIESTAS.map(f => f.tipo)];
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -32,7 +33,8 @@ const iniciales = n => String(n || "?").split(/\s+/).filter(Boolean).map(w => w[
 const corto = n => PERSONAS.find(p => p.nombre.toLowerCase() === String(n).toLowerCase())?.corto || iniciales(n);
 const horas = c => c.desde ? (c.hasta ? `${c.desde}–${c.hasta}` : c.desde) : "";
 const hcorta = h => h ? h.replace(/:00$/, "h").replace(/^0/, "") : "";
-const orden = (a, b) => (a.fecha + (a.desde || "")).localeCompare(b.fecha + (b.desde || ""));
+// Las fiestas van primero en el día (así se ve de un vistazo quién libra)
+const orden = (a, b) => a.fecha.localeCompare(b.fecha) || (esFiesta(b) - esFiesta(a)) || (a.desde || "").localeCompare(b.desde || "");
 function rango() {
   const ini = new Date(mes); ini.setDate(1 - ((ini.getDay() + 6) % 7));
   const fin = new Date(mes.getFullYear(), mes.getMonth() + 1, 0); fin.setDate(fin.getDate() + 6 - ((fin.getDay() + 6) % 7));
@@ -41,6 +43,11 @@ function rango() {
 const visibles = () => citas.filter(c => !ocultas.has(c.persona || ""));
 
 function pill(c) {
+  if (esFiesta(c)) // rayado gris: lo importante es quién libra, no su color
+    return `<button class="pill fiesta" data-id="${esc(c.id)}">` +
+      `<span class="l">${esc(c.tipo)} · ${esc(c.persona || "Sin asignar")}</span>` +
+      (c.notas ? `<span class="d">${esc(c.notas)}</span>` : "") +
+      `<span class="s">${esc(corto(c.persona))} <span class="nw">${esc(ABR[c.tipo])}</span></span></button>`;
   const col = colorDe(c.persona), ent = c.tipo === "Entrega";
   return `<button class="pill${ent ? " ent" : ""}" style="--c:${col}" data-id="${esc(c.id)}">` +
     `<span class="l">${horas(c) ? `<b>${esc(horas(c))}</b> ` : ""}${esc(c.tipo)} · ${esc(c.persona || "Sin asignar")}</span>` +
@@ -84,7 +91,12 @@ function pintarDia() {
 
 /* ---------- formulario ---------- */
 function chips() {
-  $("tipos").innerHTML = TIPOS.map(t => `<button type="button" role="radio" aria-checked="${t === tipoSel}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  const chip = t => `<button type="button" role="radio" aria-checked="${t === tipoSel}" data-t="${esc(t)}"${esFiesta(t) ? ' class="fi"' : ""}>${esc(t)}</button>`;
+  $("tipos").innerHTML = TODOS.map(chip).join("");
+  // Fiesta: solo persona, día y notas
+  const f = esFiesta(tipoSel);
+  $("l-desde").hidden = $("l-hasta").hidden = $("l-detalle").hidden = f;
+  $("f").classList.toggle("es-fiesta", f);
   $("pers").innerHTML = PERSONAS.map(p => `<button type="button" role="radio" aria-checked="${p.nombre === persSel}" data-p="${esc(p.nombre)}" style="--c:${p.color}"><i></i>${esc(p.nombre)}</button>`).join("");
 }
 function abrir(c, fecha) {
@@ -109,11 +121,14 @@ $("persona").oninput = () => { persSel = $("persona").value.trim(); chips(); };
 $("fclose").onclick = () => $("fdlg").close();
 $("f").onsubmit = async e => {
   e.preventDefault();
-  if ($("desde").value && $("hasta").value && $("hasta").value < $("desde").value) { $("ferr").textContent = "La hora «hasta» es anterior a «desde»."; return; }
+  const fi = esFiesta(tipoSel);
+  if (fi && !persSel) { $("ferr").textContent = "Elige quién libra."; return; }
+  if (!fi && $("desde").value && $("hasta").value && $("hasta").value < $("desde").value) { $("ferr").textContent = "La hora «hasta» es anterior a «desde»."; return; }
   const c = {
     id: editando || "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    tipo: tipoSel, persona: persSel, fecha: $("fecha").value, desde: $("desde").value, hasta: $("hasta").value,
-    detalle: $("detalle").value.trim(), notas: $("notas").value.trim(), por: api.email, cuando: new Date().toISOString()
+    tipo: tipoSel, persona: persSel, fecha: $("fecha").value,
+    desde: fi ? "" : $("desde").value, hasta: fi ? "" : $("hasta").value,
+    detalle: fi ? "" : $("detalle").value.trim(), notas: $("notas").value.trim(), por: api.email, cuando: new Date().toISOString()
   };
   try { await api.guardar(c); $("fdlg").close(); const d = parse(c.fecha); if (d.getMonth() !== mes.getMonth() || d.getFullYear() !== mes.getFullYear()) irA(new Date(d.getFullYear(), d.getMonth(), 1)); }
   catch (err) { $("ferr").textContent = "No se ha podido guardar. " + (err?.code === "permission-denied" ? "Tu usuario no tiene permiso." : "Revisa la conexión."); }
