@@ -1,4 +1,4 @@
-import { firebaseConfig, PERSONAS, TIPOS, FIESTAS, esFiesta } from "./config.js";
+import { firebaseConfig, PERSONAS, TIPOS, FIESTAS, LIBRAN, esFiesta } from "./config.js";
 
 const FB = "https://www.gstatic.com/firebasejs/13.4.0/";
 const $ = id => document.getElementById(id);
@@ -93,11 +93,14 @@ function pintarDia() {
 function chips() {
   const chip = t => `<button type="button" role="radio" aria-checked="${t === tipoSel}" data-t="${esc(t)}"${esFiesta(t) ? ' class="fi"' : ""}>${esc(t)}</button>`;
   $("tipos").innerHTML = TODOS.map(chip).join("");
-  // Fiesta: solo persona, día y notas
   const f = esFiesta(tipoSel);
+  // Fiesta: solo persona, día y notas
   $("l-desde").hidden = $("l-hasta").hidden = $("l-detalle").hidden = f;
   $("f").classList.toggle("es-fiesta", f);
-  $("pers").innerHTML = PERSONAS.map(p => `<button type="button" role="radio" aria-checked="${p.nombre === persSel}" data-p="${esc(p.nombre)}" style="--c:${p.color}"><i></i>${esc(p.nombre)}</button>`).join("");
+  // Fiesta: solo quien puede librar, sin "otro nombre"
+  if (f && persSel && !LIBRAN.includes(persSel)) { persSel = ""; $("persona").value = ""; }
+  $("persona").hidden = f;
+  $("pers").innerHTML = PERSONAS.filter(p => !f || LIBRAN.includes(p.nombre)).map(p => `<button type="button" role="radio" aria-checked="${p.nombre === persSel}" data-p="${esc(p.nombre)}" style="--c:${p.color}"><i></i>${esc(p.nombre)}</button>`).join("");
 }
 function abrir(c, fecha) {
   editando = c?.id || null;

@@ -54,7 +54,7 @@ La primera vez se entra con email y contraseña. Después se queda la sesión ab
 
 - **Vista Mes:** en el ordenador se ve cada cita completa ("10:00–12:00 Medidas · José Antonio · Ana Ruiz"). En el móvil se ve en corto ("10h JA Med") y al tocar un día se abre el detalle.
 - **Colores:** cada persona tiene su color. Las **entregas** salen en bloque de color relleno para distinguirlas a la primera.
-- **Fiestas:** al apuntar, elige *Fiesta mañana*, *Fiesta tarde* o *Fiesta día completo*. Solo se pide quién libra, el día y, si quieres, una nota. Sale rayada en gris: "Fiesta tarde · Mauro" en el ordenador y "Mau F-T" en el móvil (F-M mañana, F-D día completo).
+- **Fiestas:** al apuntar, elige *Fiesta mañana*, *Fiesta tarde* o *Fiesta día completo*. Solo se pide quién libra (Vanesa o José Antonio; se cambia en `config.js`, en `LIBRAN`), el día y, si quieres, una nota. Sale rayada en gris: "Fiesta tarde · Vanesa" en el ordenador y "Van F-T" en el móvil (F-M mañana, F-D día completo).
 - **Filtrar por persona:** toca los nombres de arriba para ocultar o mostrar a alguien.
 - **Vista Lista:** todas las citas del mes en orden, cómoda en el móvil.
 - **+ Apuntar:** elige el tipo, quién va, el día, las horas, el cliente o pedido y las notas.

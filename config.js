@@ -27,11 +27,13 @@ export const TIPOS = ["Entrega", "Medidas", "Reparación", "Visita tienda", "Otr
 
 // 4) Fiestas: días u horas que alguien libra. Salen rayadas en gris y sin horas ni cliente.
 //    Se guardan como cualquier cita, con tipo = "Fiesta mañana", "Fiesta tarde" o "Fiesta día completo".
-//    "corto" es cómo salen en el móvil: "Mau F-T".
+//    "corto" es cómo salen en el móvil: "Van F-T".
 //    Ojo: no son trabajo. Cualquier recuento o paso a Excel (p. ej. entregas) debe saltárselas con esFiesta().
 export const FIESTAS = [
   { tipo: "Fiesta mañana",       corto: "F-M" },
   { tipo: "Fiesta tarde",        corto: "F-T" },
   { tipo: "Fiesta día completo", corto: "F-D" }
 ];
+// Quién puede coger fiestas: al elegir una fiesta, solo salen estas personas en "Quién".
+export const LIBRAN = ["Vanesa", "José Antonio"];
 export const esFiesta = c => FIESTAS.some(f => f.tipo === (typeof c === "string" ? c : c?.tipo));
