@@ -35,5 +35,5 @@ export const FIESTAS = [
   { tipo: "Fiesta día completo", corto: "F-D" }
 ];
 // Quién puede coger fiestas: al elegir una fiesta, solo salen estas personas en "Quién".
-export const LIBRAN = ["Vanesa", "José Antonio"];
+export const LIBRAN = ["Vanesa", "José Antonio", "Diego"];
 export const esFiesta = c => FIESTAS.some(f => f.tipo === (typeof c === "string" ? c : c?.tipo));
